@@ -158,3 +158,6 @@ main { margin: 2em auto calc(7em + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   .spell-card:hover .trace-motion, .spell-card.drawn .trace-motion { animation: none; stroke-dashoffset: 0; }
 }
+
+/* leave room for the music button in the top-left corner */
+h1 { margin-top: max(clamp(1.2em, 6vh, 2em), calc(64px + env(safe-area-inset-top))); }
