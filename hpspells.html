@@ -5,13 +5,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harry Potter Spells</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="hpstyle.css">
 </head>
 <body>
     <h1>Harry Potter Spells</h1>
 <h3>You might need some of them later.</h3>
 
-  <button style="position: absolute; top: 30px; right: 30px; font-size: 32px; color: #111;" onclick="window.location.href='bridge.html'">Continue</button>
+  <a class="continue-btn" href="bridge.html">Continue &rarr;</a>
 
 
 <main>
@@ -132,5 +135,20 @@
     </div>
   </div>
 </main>
+<script>
+  // On touch screens there is no hover, so each spell traces itself
+  // when its card scrolls into view (and again when tapped).
+  if (!window.matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("drawn", e.isIntersecting));
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".spell-card").forEach((card) => {
+      io.observe(card);
+      card.addEventListener("click", () => {
+        card.classList.remove("drawn"); void card.offsetWidth; card.classList.add("drawn");
+      });
+    });
+  }
+</script>
 </body>
 </html>

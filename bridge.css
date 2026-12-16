@@ -114,13 +114,23 @@ font-family: 'Hepta Slab', serif;
 color: #fcba03; 
 }
 
+/* ---------- Responsive (added) ---------- */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+
+#dumbledore { padding: 1rem; box-sizing: border-box; text-align: center; }
+
+.quote {
+font-size: clamp(2.1rem, min(9vw, 9vh), 4em);
+line-height: 1.1;
+margin: 0.15em 0;
+}
+
 #spell {
-position: absolute;
-left: 50%;
-bottom: 12%;
-transform: translateX(-50%);
+margin-top: clamp(1.2rem, 5vh, 3rem);
 width: min(80vw, 360px);
-padding: 12px 16px;
+box-sizing: border-box;
+padding: 12px 18px;
 font-family: 'Hepta Slab', serif;
 font-size: 18px; /* 16px+ stops iOS from zooming in */
 text-align: center;
@@ -129,9 +139,20 @@ background: rgba(255, 255, 255, 0.06);
 border: 1px solid rgba(252, 186, 3, 0.5);
 border-radius: 999px;
 outline: none;
-z-index: 2;
+opacity: 0;
+animation: fadeIn 1.5s 2.6s forwards;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#spell:focus {
+border-color: #fcba03;
+box-shadow: 0 0 18px rgba(252, 186, 3, 0.35);
 }
 
 #spell::placeholder {
 color: rgba(252, 186, 3, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.quote, #spell { animation-duration: 0.01ms; animation-delay: 0s; }
 }

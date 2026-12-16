@@ -36,6 +36,14 @@
           </div>
         </div>
       </div>
+      <p class="gift_hint" id="gift-hint">Tap the box</p>
     </div>
+    <script>
+      // Mice open the box on hover; touch screens (and anyone) can tap/click it.
+      const center = document.querySelector(".center");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      document.getElementById("gift-hint").textContent = finePointer ? "Hover over the box" : "Tap the box";
+      document.querySelector(".box_container").addEventListener("click", () => center.classList.toggle("open"));
+    </script>
   </body>
 </html>

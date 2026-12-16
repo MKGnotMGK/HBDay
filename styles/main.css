@@ -201,3 +201,76 @@ body {
   width: 100%;
 }
 /*# sourceMappingURL=main.css.map */
+/* ---------- Responsive + touch (added) ---------- */
+/* The box scales with the screen: --s is one side of the cube. */
+html, body { height: 100%; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+
+.center {
+  --s: min(20rem, 56vw, 46vh);
+  width: 100%;
+  padding: 0 1rem;
+}
+.box_container { width: var(--s); height: var(--s); perspective: calc(var(--s) * 3); cursor: pointer; }
+.box_side { width: var(--s); height: var(--s); }
+.box_logo { width: calc(var(--s) / 2); }
+.box_side_front { transform: rotateY(0deg) translateZ(calc(var(--s) / 2)); }
+.box_side_back  { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.box_side_left  { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.box_side_right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.box_side_top   { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.box_side_top_part { width: calc(var(--s) / 2); }
+.box_side_top_part-right { transform: translateX(calc(var(--s) / 2)) rotateY(0deg); }
+
+.content { transform: translateY(calc(var(--s) * 0.31)) scale(0.25); pointer-events: none; position: relative; z-index: 5; }
+.content_header { font-size: clamp(2.6rem, min(15vw, 13vh), 10rem); }
+.content_description, .content_link { font-size: clamp(1rem, 2.5vw, 1.25rem); }
+.content_link { padding: 0.35em 0.2em; }
+
+/* "Open" state: on hover for mice, on tap (.open) for everyone */
+@media (hover: hover) and (pointer: fine) {
+  .center:hover .box { transform: rotateX(-25deg); }
+  .center:hover .box_side_top_part-left { transform: rotateY(-150deg); }
+  .center:hover .box_side_top_part-right { transform: translateX(calc(var(--s) / 2)) rotateY(150deg); }
+  .center:hover .content { transform: translateY(calc(var(--s) * -0.25)); opacity: 1; pointer-events: auto; }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .center:hover .box { transform: rotateX(0deg); }
+  .center:hover .box_side_top_part-left { transform: rotateY(0deg); }
+  .center:hover .box_side_top_part-right { transform: translateX(calc(var(--s) / 2)) rotateY(0deg); }
+  .center:hover .content { transform: translateY(calc(var(--s) * 0.31)) scale(0.25); opacity: 0; }
+}
+.center.open .box { transform: rotateX(-25deg); }
+.center.open .box_side_top_part-left { transform: rotateY(-150deg); }
+.center.open .box_side_top_part-right { transform: translateX(calc(var(--s) / 2)) rotateY(150deg); }
+.center.open .content { transform: translateY(calc(var(--s) * -0.25)); opacity: 1; pointer-events: auto; }
+
+/* Small hint under the box, gone once it is opened */
+.gift_hint {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a8a6a;
+  animation: hintPulse 2.4s ease-in-out infinite;
+  transition: opacity 300ms ease;
+}
+.center.open .gift_hint { animation: none; opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .center:hover .gift_hint { animation: none; opacity: 0; } }
+@keyframes hintPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift_hint { animation: none; }
+}
+
+/* Short landscape screens: smaller box, no upward jump, hide the hint */
+@media (max-height: 500px) {
+  .center { --s: min(20rem, 33vh); }
+  .gift_hint { margin-top: 0.6rem; font-size: 0.8rem; }
+  .content_header { font-size: clamp(1.8rem, 9vh, 3.4rem); }
+  .content_description, .content_link { font-size: 0.95rem; }
+  .center.open .content { transform: translateY(calc(var(--s) * -0.12)); }
+}
+@media (max-height: 500px) and (hover: hover) and (pointer: fine) {
+  .center:hover .content { transform: translateY(calc(var(--s) * -0.12)); }
+}
