@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lama's Wrapped 🎁</title>
+  <meta name="wrapped" content="A tap-through birthday story in the style of a year-in-review music recap. Animated full-screen slides show days alive, a song of the year, top memories, fun stats, a genre and an aura, a personal message, and a final summary card with confetti. Bold flat colours, big numbers and progress bars like social media stories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Start screen -->
+    <section id="start" class="start">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="start-inner">
+        <p class="eyebrow">A special delivery for</p>
+        <h1 id="start-name">You</h1>
+        <p class="sub">Your year, wrapped up just for you.</p>
+        <button id="start-btn" class="pill-btn">Let's go ▶</button>
+        <p class="hint">Tap right → next · Tap left → back · Hold → pause</p>
+      </div>
+    </section>
+
+    <!-- Story player -->
+    <section id="story" class="story hidden" aria-live="polite">
+      <div id="progress" class="progress"></div>
+      <button id="mute-btn" class="icon-btn hidden" aria-label="Toggle music">🔊</button>
+      <div id="slides"></div>
+      <div class="tap-zone left" id="tap-left"></div>
+      <div class="tap-zone right" id="tap-right"></div>
+    </section>
+
+    <canvas id="confetti"></canvas>
+    <audio id="music" loop></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

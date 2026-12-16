@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js demo-4">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+		<title>Book</title>
+		<meta name="description" content="Book" />
+		<meta name="keywords" content="javascript, jquery, plugin, css3, flip, page, 3d, booklet, book, perspective" />
+		<meta name="author" content="Codrops" />
+		<link rel="shortcut icon" href="../favicon.ico"> 
+		<link rel="stylesheet" type="text/css" href="css/default.css" />
+		<link rel="stylesheet" type="text/css" href="css/bookblock.css" />
+		<!-- custom demo style -->
+		<link rel="stylesheet" type="text/css" href="css/demo4.css" />
+		<!-- small tweaks so every page lines up the same way -->
+		<style>
+			/* every page: text centered both ways, same padding */
+			.bb-custom-side,
+			.bb-custom-firstpage {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+			}
+			.bb-custom-side p {
+				margin: 0;
+				padding: 0 10%;
+				line-height: 1.5;
+			}
+			/* last page: text + button kept together as one centered block */
+			.bb-custom-side .page-stack {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 1em;
+				padding: 0 10%;
+			}
+			.bb-custom-side .page-stack p {
+				padding: 0;
+			}
+			.bb-custom-side a.content_link,
+			.bb-custom-side a.content_link:link,
+			.bb-custom-side a.content_link:visited,
+			.bb-custom-side a.content_link:hover,
+			.bb-custom-side a.content_link:active {
+				color: #fff !important;
+			}
+			.content_link {
+				display: inline-block;
+				padding: 0.6em 1.6em;
+				border-radius: 999px;
+				background: #1db954;
+				color: #fff;
+				font-weight: 600;
+				text-decoration: none;
+				box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+				transition: transform 0.2s ease, box-shadow 0.2s ease;
+			}
+			.content_link:hover {
+				color: #fff;
+				transform: translateY(-2px);
+				box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+			}
+		</style>
+		<script src="js/modernizr.custom.js"></script>
+	</head>
+	<body>
+		<div class="container">
+			<div class="bb-custom-wrapper">
+				
+				<div id="bb-bookblock" class="bb-bookblock">
+					<div class="bb-item">
+						<div class="bb-custom-firstpage">
+							<h1>Enjoy reading <span>Since you like books &lt;3</span></h1>	
+						</div>
+						<div class="bb-custom-side">
+							<p>Happy birthdayyy my love. You couldn't access this last year so I made it better and I hope it works now.</p>
+						</div>
+					</div>
+					<div class="bb-item">
+						<div class="bb-custom-side">
+							<p>Okay, so how do I start this? I'm not really a good talker but I think I know how to show love in my own way.</p>
+						</div>
+						<div class="bb-custom-side">
+							<p>You have exams dude, that sucks. I wish I could ever spend your birthday with you. (3la asas enna bnshouf b3d awy y3ny)</p>
+						</div>
+					</div>
+					<div class="bb-item">
+						<div class="bb-custom-side">
+							<p>Anyways, thank you for being here my baby, I enjoy my time with you. I'm a lucky fucker to have you with me, so stay blessed.</p>
+						</div>
+						<div class="bb-custom-side">
+							<p>Happy 22 girl, to many years of teasing me then pulling back. To many years of being a black nigger (or a hot latina). And to many years of being the best thing that ever happened to me.</p>
+						</div>
+					</div>
+					<div class="bb-item">
+						<div class="bb-custom-side">
+							<p>Also dude, whenever I'm playing GTA and he calls lucia "Lu" I just think of you right away and I think I need a solution.</p>
+						</div>
+						<div class="bb-custom-side">
+							<p>All of that aside tho. I miss your writing dude, any updates? Poems? ANYTHINGGG.</p>
+						</div>
+					</div>
+					<div class="bb-item">
+						<div class="bb-custom-side">
+							<p>A hundred similar books or websites won't be enough for my words, so I just wanted to say: enjoy your year, my pretty princess.</p>
+						</div>
+						<div class="bb-custom-side">
+							<div class="page-stack">
+								<p>Also since you kept rating months, I think it's only fair that you get a year wrap.</p>
+								<a href="wrp/index.html" class="content_link">Your Wrapped →</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<nav>
+					<a id="bb-nav-first" href="#" class="bb-custom-icon bb-custom-icon-first">First page</a>
+					<a id="bb-nav-prev" href="#" class="bb-custom-icon bb-custom-icon-arrow-left">Previous</a>
+					<a id="bb-nav-next" href="#" class="bb-custom-icon bb-custom-icon-arrow-right">Next</a>
+					<a id="bb-nav-last" href="#" class="bb-custom-icon bb-custom-icon-last">Last page</a>
+				</nav>
+
+			</div>
+
+		</div><!-- /container -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+		<script src="js/jquerypp.custom.js"></script>
+		<script src="js/jquery.bookblock.js"></script>
+		<script>
+			var Page = (function() {
+				
+				var config = {
+						$bookBlock : $( '#bb-bookblock' ),
+						$navNext : $( '#bb-nav-next' ),
+						$navPrev : $( '#bb-nav-prev' ),
+						$navFirst : $( '#bb-nav-first' ),
+						$navLast : $( '#bb-nav-last' )
+					},
+					init = function() {
+						config.$bookBlock.bookblock( {
+							speed : 1000,
+							shadowSides : 0.8,
+							shadowFlip : 0.4
+						} );
+						initEvents();
+					},
+					initEvents = function() {
+						
+						var $slides = config.$bookBlock.children();
+
+						// add navigation events
+						config.$navNext.on( 'click touchstart', function() {
+							config.$bookBlock.bookblock( 'next' );
+							return false;
+						} );
+
+						config.$navPrev.on( 'click touchstart', function() {
+							config.$bookBlock.bookblock( 'prev' );
+							return false;
+						} );
+
+						config.$navFirst.on( 'click touchstart', function() {
+							config.$bookBlock.bookblock( 'first' );
+							return false;
+						} );
+
+						config.$navLast.on( 'click touchstart', function() {
+							config.$bookBlock.bookblock( 'last' );
+							return false;
+						} );
+						
+						// add swipe events
+						$slides.on( {
+							'swipeleft' : function( event ) {
+								config.$bookBlock.bookblock( 'next' );
+								return false;
+							},
+							'swiperight' : function( event ) {
+								config.$bookBlock.bookblock( 'prev' );
+								return false;
+							}
+						} );
+
+						// add keyboard events
+						$( document ).keydown( function(e) {
+							var keyCode = e.keyCode || e.which,
+								arrow = {
+									left : 37,
+									up : 38,
+									right : 39,
+									down : 40
+								};
+
+							switch (keyCode) {
+								case arrow.left:
+									config.$bookBlock.bookblock( 'prev' );
+									break;
+								case arrow.right:
+									config.$bookBlock.bookblock( 'next' );
+									break;
+							}
+						} );
+					};
+
+					return { init : init };
+
+			})();
+		</script>
+		<script>
+				Page.init();
+		</script>
+	</body>
+</html>
