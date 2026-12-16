@@ -2,10 +2,13 @@
    Background music for the Harry Potter pages
    (hpspells.html and bridge.html)
 
-   - If a file named hp-music.mp3 sits next to this script, it plays that.
-     Drop in any track you like (keep the name, or change MUSIC_FILE).
-   - If there is no such file, it plays a built-in, original music-box
-     tune generated in the browser, so nothing needs downloading.
+   - It plays hp-music.mp3: "From Here" by Tanner Helland, from
+     https://github.com/tannerhelland/free-music (Creative Commons
+     Attribution licence, so the small credit link must stay on the page).
+     To use another track, replace the file (or change MUSIC_FILE) and
+     update CREDIT_TEXT / CREDIT_LINK below.
+   - If the file is missing, it falls back to a built-in, original
+     music-box tune generated in the browser.
    - Browsers don't allow sound until the visitor interacts with the page,
      so music starts on the first tap / click / key press.
    - The small button in the top-left corner turns it on and off; the
@@ -44,6 +47,13 @@
     .hp-music-btn.is-playing .note { animation: hpNote 1.6s ease-in-out infinite; }
     @keyframes hpNote { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
     @media (prefers-reduced-motion: reduce) { .hp-music-btn.is-playing .note { animation: none; } }
+    .hp-music-credit {
+      position: fixed; z-index: 55;
+      left: max(14px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom));
+      font: 11px Georgia, serif; color: rgba(252, 217, 154, .55); text-decoration: none;
+    }
+    .hp-music-credit:hover { color: #fcd99a; text-decoration: underline; }
+    @media (max-width: 600px) { .hp-music-credit { left: 50%; transform: translateX(-50%); bottom: max(4px, env(safe-area-inset-bottom)); white-space: nowrap; } }
   `;
   document.head.appendChild(css);
 
@@ -261,6 +271,22 @@
     if (audio) sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
   });
 
-  document.addEventListener("DOMContentLoaded", () => { document.body.appendChild(btn); renderBtn(); });
-  if (document.readyState !== "loading") { document.body.appendChild(btn); renderBtn(); }
+  // Credit for the music file (required by its Creative Commons licence).
+  // Change these if you swap hp-music.mp3 for another track.
+  const CREDIT_TEXT = "Music: \u201cFrom Here\u201d by Tanner Helland (CC BY 4.0)";
+  const CREDIT_LINK = "https://github.com/tannerhelland/free-music";
+  const credit = document.createElement("a");
+  credit.className = "hp-music-credit";
+  credit.href = CREDIT_LINK;
+  credit.target = "_blank";
+  credit.rel = "noopener";
+  credit.textContent = CREDIT_TEXT;
+
+  function mount() {
+    document.body.appendChild(btn);
+    renderBtn();
+    fileCheck.then(() => { if (hasFile) document.body.appendChild(credit); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
 })();
