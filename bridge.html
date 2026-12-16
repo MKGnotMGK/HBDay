@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magic</title>
   <link rel="stylesheet" href="bridge.css">
   <link href="https://fonts.googleapis.com/css?family=Hepta+Slab|Tangerine&display=swap" rel="stylesheet">
@@ -10,46 +11,57 @@
   <div id="light"></div>
   <div id="dumbledore">
     <p class="quote" id="part1">You might want to cast some spells now, </p>
-    <p class="quote" id="part2">type them with your keyboard </p>
+    <p class="quote" id="part2">type them in the box below </p>
     <p class="quote" id="part3">no uppercases</p>
   </div>
 
 
 
-<script>
-  let pressed = []; 
-  const secretCode = "lumos"; 
-  const superSecret = "alohomora"
-  console.log(`Try casting a spell to shed some light on the situation, like "${secretCode}" or "${superSecret}"`); 
-  let wand = document.getElementById("light"); 
-  let quote = document.getElementById("dumbledore"); 
-  window.addEventListener("keyup", (e) => {
-    pressed.push(e.key); 
-    // keep array length equal to length of secret code, discarding oldest entries 
-    pressed.splice((-superSecret.length-1), (pressed.length-superSecret.length)); 
-    let code = pressed.join(""); 
-    if (code == superSecret) {
-      wand.classList.add("lumosMaxima"); 
-      quote.classList.add("faded"); 
-      setTimeout(() => {
-        wand.classList.remove("lumosMaxima")
-        quote.classList.remove("faded"); 
-      }, 8000); 
-      setTimeout(function() {
-          window.location.href = "book.html";
-      }, 3000);
-    } else if (code.includes(secretCode)) {
-      wand.classList.add("lumos"); 
-      quote.classList.add("faded"); 
-      setTimeout(() => {
-        wand.classList.remove("lumos")
-        quote.classList.remove("faded"); 
-        // remove "lumos" from end of array to avoid duplicate animations
-        pressed.splice(-5, 5); 
-      }, 5000); 
-    }
-  })
+<input id="spell" type="text" placeholder="tap here &amp; cast a spell"
+    autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
 
+<script>
+  const secretCode = "lumos";
+  const superSecret = "alohomora";
+  console.log(`Try casting a spell to shed some light on the situation, like "${secretCode}" or "${superSecret}"`);
+  const wand = document.getElementById("light");
+  const quote = document.getElementById("dumbledore");
+  const input = document.getElementById("spell");
+  let busy = false;
+
+  // Phones have no physical keyboard, and their on-screen keyboards report
+  // e.key as "Unidentified" on keyup, so the spell is read from a text box
+  // instead of raw key events. On a computer, typing anywhere still works
+  // because the box keeps focus.
+  function cast() {
+    if (busy) return;
+    const code = input.value.toLowerCase().replace(/[^a-z]/g, "");
+    if (code.endsWith(superSecret)) {
+      busy = true;
+      input.value = "";
+      input.blur();
+      wand.classList.add("lumosMaxima");
+      quote.classList.add("faded");
+      setTimeout(() => { window.location.href = "book.html"; }, 3000);
+    } else if (code.endsWith(secretCode)) {
+      busy = true;
+      input.value = "";
+      wand.classList.add("lumos");
+      quote.classList.add("faded");
+      setTimeout(() => {
+        wand.classList.remove("lumos");
+        quote.classList.remove("faded");
+        busy = false;
+      }, 5000);
+    }
+  }
+
+  input.addEventListener("input", cast);
+  // Desktop: keep keystrokes going into the box even if it lost focus.
+  window.addEventListener("keydown", (e) => {
+    if (document.activeElement !== input && e.key.length === 1) input.focus();
+  });
+  if (window.matchMedia("(pointer: fine)").matches) input.focus();
 </script>
 </body>
 </html>
